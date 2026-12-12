@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paul Arteaga · Sistemas web y automatización</title>
+<meta name="claude:search" content="Portafolio bilingüe (español e inglés) de un ingeniero de sistemas freelance. Su proyecto principal es un sistema web de alquiler de vehículos de su tesis, con un prototipo interactivo en la página (calendario de flota, reservas, contratos, mantenimiento y reportes por rol). También muestra su experiencia real, tres demos de automatización, servicios con precios y contacto por WhatsApp. Estilo de lámina oscura azul profundo con acentos celeste y rosa; similar a un sitio personal de desarrollador.">
+<meta name="description" content="Sistemas web a medida, bots de WhatsApp con IA, flujos en n8n y extracción de datos con Python para pequeñas empresas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: directo y confiable, un ingeniero que muestra trabajo real, sin promesas infladas.
+IDEA: una lámina técnica (atlas plate): franjas horizontales sobre un mismo eje, como un plano de sistema.
+PICTURE: el sistema de alquiler de vehículos de la tesis, funcionando en la página como prototipo que se puede usar.
+COLOUR and TYPE: mar profundo #0a2540 en ambos temas, celeste #8fd3ff, blanco, rosa señal #ff5c8a; Hanken Grotesk 300 grande + Hanken Grotesk.
+LAYOUT: presentación con ficha técnica, proyecto principal con prototipo en vivo, experiencia, demos con teléfono animado, servicios, contacto.
+*/
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0e2d4d;--bg3:#123659;--ink:#ffffff;--mute:#b9cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--line:rgba(143,211,255,.22)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--sky)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink);outline-offset:3px;border-radius:6px}
+body [lang=en]{display:none}
+html[data-lang=en] body [lang=es]{display:none}
+html[data-lang=en] body [lang=en]{display:revert}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:rgba(10,37,64,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.brand{font-weight:700;text-decoration:none;color:var(--ink);margin-inline-end:auto}
+header nav{display:flex;gap:18px;flex-wrap:wrap}
+header nav a{color:var(--mute);text-decoration:none;font-size:15px}
+header nav a:hover{color:var(--ink)}
+.lang{min-height:44px;min-width:56px;border:1px solid var(--sky);background:transparent;color:var(--sky);border-radius:999px;font:600 15px "Hanken Grotesk",sans-serif;cursor:pointer;padding:0 16px}
+.lang:hover{background:var(--sky);color:var(--bg)}
+h1,h2,h3{margin:0;text-wrap:balance;line-height:1.08}
+h1{font-weight:300;font-size:clamp(34px,5vw,54px);letter-spacing:-.01em}
+h2{font-weight:300;font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+h3{font-weight:600;font-size:21px}
+p{margin:0 0 12px}
+.lead{color:var(--mute);font-size:19px;max-width:60ch;margin-top:18px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,72px);align-items:center;min-height:min(560px,74vh)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none}
+.btn.p{background:var(--pink);color:#fff}
+.btn.s{border:1px solid var(--sky);color:var(--sky)}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:26px;color:var(--mute);font-size:15px}
+.facts b{color:var(--ink);font-weight:600}
+/* teléfono */
+.phone{justify-self:center;width:min(330px,100%);aspect-ratio:9/17.5;border-radius:38px;padding:12px;background:linear-gradient(160deg,#1b4a78,#071a2e);box-shadow:0 30px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.screen{height:100%;border-radius:28px;overflow:hidden;display:flex;flex-direction:column;background:#0b1f33}
+.top{display:flex;align-items:center;gap:10px;padding:14px 14px 12px;background:#123a5e;font-size:14px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--sky);display:grid;place-items:center;color:var(--bg);font-weight:700;font-size:13px}
+.top small{display:block;color:var(--mute);font-size:12px}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;justify-content:flex-end}
+.msg{max-width:84%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.msg.on{opacity:1;transform:none}
+.me{align-self:flex-end;background:#1f6f5c;border-bottom-right-radius:4px}
+.bot{align-self:flex-start;background:#1b3550;border-bottom-left-radius:4px}
+.msg svg{display:block;width:150px;height:auto;border-radius:6px}
+.cap{text-align:center;color:var(--mute);font-size:13px;margin-top:12px}
+/* franjas */
+.b2{background:var(--bg2)}
+.b3{background:var(--bg3)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:22px}
+.card{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card p{color:var(--mute)}
+.tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--bg);background:var(--sky);border-radius:999px;padding:3px 10px;margin-bottom:12px}
+.tag.real{background:var(--pink);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 14px;padding:0;list-style:none}
+.chips li{font-size:13px;color:var(--sky);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.card ul.pts{margin:0 0 14px;padding-left:18px;color:var(--mute);font-size:15px}
+.card .code{margin-top:auto;font-weight:600;text-decoration:none}
+.card .code[aria-disabled=true]{color:var(--mute);font-weight:400;font-size:14px}
+.tiers{list-style:none;padding:0;margin:8px 0 0}
+.tiers li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.tiers li span:last-child{white-space:nowrap;font-weight:600;color:var(--ink)}
+.tiers small{display:block;color:var(--mute)}
+.note{color:var(--mute);font-size:14px;margin-top:16px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:22px 0 0;padding:0;list-style:none}
+.steps li{border-top:2px solid var(--sky);padding-top:12px;color:var(--mute);font-size:15px}
+.steps b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;padding:0;list-style:none}
+.stack li{font-size:16px;padding:8px 14px;border-radius:10px;background:rgba(143,211,255,.1);color:var(--ink)}
+.contact{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:900px){.grid3,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.phone{width:min(300px,86vw)}.grid2,.grid3,.steps{grid-template-columns:minmax(0,1fr)}header nav{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.msg{transition:none}}
+/* ficha técnica del proyecto */
+.spec{border:1px solid var(--line);border-radius:18px;padding:22px;background:linear-gradient(160deg,rgba(143,211,255,.10),rgba(255,255,255,.02))}
+.spec small{display:block;color:var(--sky);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.spec h3{margin:8px 0 16px;font-size:22px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.nums div{border-top:2px solid var(--pink);padding-top:8px}
+.nums b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:300;line-height:1}
+.nums span{color:var(--mute);font-size:13px}
+.spec .btn{width:100%;justify-content:center}
+.sys-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:start}
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;margin:18px 0 0;padding:0;list-style:none}
+.mods li{color:var(--mute);font-size:15px;padding-left:16px;position:relative}
+.mods li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:2px;background:var(--sky)}
+.mods b{color:var(--ink);font-weight:600}
+.rules{margin:0;padding:18px 20px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid var(--line);list-style:none}
+.rules li{padding:9px 0;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+.rules li:first-child{border-top:0;padding-top:0}
+.rules b{color:var(--ink)}
+.try{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:34px 0 18px;padding:0;list-style:none;counter-reset:t}
+.try li{counter-increment:t;font-size:15px;color:var(--mute);padding:12px 14px;border-radius:12px;background:rgba(143,211,255,.08)}
+.try li::before{content:counter(t);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;font-size:13px;margin-right:8px}
+.try b{color:var(--ink)}
+#rental{min-height:560px}
+.demo-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center}
+.wa{background:#25d366!important;color:#06321b!important}
+@media(max-width:900px){.sys-top,.demo-top{grid-template-columns:minmax(0,1fr)}.try{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.mods,.try{grid-template-columns:minmax(0,1fr)}}
+.card .links{margin-top:auto;display:flex;gap:18px;flex-wrap:wrap}.card .links .code{margin-top:0}.code-link{display:block;margin-top:12px;font-weight:600;font-size:14px}
+</style>
+<link rel="stylesheet" href="04-sistema-alquiler-autos/app.css">
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#inicio">Paul Arteaga</a>
+  <nav>
+    <a href="#sistema"><span lang="es">Proyecto principal</span><span lang="en">Main project</span></a>
+    <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+    <a href="#experiencia"><span lang="es">Experiencia</span><span lang="en">Experience</span></a>
+    <a href="#demos">Demos</a>
+    <a href="#servicios"><span lang="es">Servicios</span><span lang="en">Services</span></a>
+    <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Cambiar idioma / Change language">EN</button>
+</div></header>
+
+<main>
+<section class="band" id="inicio"><div class="wrap hero">
+  <div>
+    <h1 lang="es">Ingeniero de sistemas. Hago sistemas web y automatizaciones que ahorran trabajo a los negocios.</h1>
+    <h1 lang="en">Systems engineer. I build web systems and automations that save businesses work.</h1>
+    <p class="lead" lang="es">Mi proyecto principal es un sistema web de alquiler de vehículos, que puedes probar aquí mismo. También hago bots de WhatsApp con IA, flujos en n8n y scripts en Python que arman reportes en Excel.</p>
+    <p class="lead" lang="en">My main project is a vehicle rental web system, and you can try it right on this page. I also build AI WhatsApp bots, n8n workflows and Python scripts that produce Excel reports.</p>
+    <div class="cta" id="heroCta">
+      <a class="btn s" href="#probar"><span lang="es">Probar el sistema</span><span lang="en">Try the system</span></a>
+    </div>
+    <div class="facts">
+      <span lang="es"><b>Ingeniería de Sistemas</b> · Universidad Privada Cumbre</span>
+      <span lang="en"><b>Systems Engineering</b> · Universidad Privada Cumbre</span>
+      <span lang="es"><b>Chile</b> · trabajo remoto</span>
+      <span lang="en"><b>Chile</b> · remote work</span>
+      <span lang="es"><b>Español</b> nativo · inglés B1-B2</span>
+      <span lang="en"><b>Spanish</b> native · English B1-B2</span>
+    </div>
+  </div>
+  <aside class="spec">
+    <small lang="es">Proyecto de grado</small><small lang="en">Degree project</small>
+    <h3 lang="es">Sistema web de gestión de alquiler de vehículos</h3>
+    <h3 lang="en">Vehicle rental management web system</h3>
+    <div class="nums">
+      <div><b>19</b><span lang="es">requisitos funcionales</span><span lang="en">functional requirements</span></div>
+      <div><b>16</b><span lang="es">casos de uso</span><span lang="en">use cases</span></div>
+      <div><b>4</b><span lang="es">roles de usuario</span><span lang="en">user roles</span></div>
+    </div>
+    <ul class="chips"><li>Laravel</li><li>MySQL</li><li>Bootstrap</li><li>MVC</li><li>ICONIX + UML</li></ul>
+    <a class="btn p" href="#sistema"><span lang="es">Ver el proyecto</span><span lang="en">See the project</span></a>
+    <a class="code-link" href="https://github.com/Paul-Arteaga/proyecto_grado" target="_blank" rel="noopener"><span lang="es">Código en GitHub (Laravel)</span><span lang="en">Code on GitHub (Laravel)</span></a>
+  </aside>
+</div></section>
+
+<section class="band b2" id="sistema"><div class="wrap">
+  <div class="sys-top">
+    <div>
+      <span class="tag real" lang="es">Proyecto principal</span><span class="tag real" lang="en">Main project</span>
+      <h2 lang="es">Sistema web de alquiler de vehículos</h2>
+      <h2 lang="en">Vehicle rental web system</h2>
+      <p class="lead" lang="es" style="margin-top:0">Mi proyecto de grado de Ingeniería de Sistemas. Una empresa de alquiler de autos llevaba reservas, contratos y mantenimiento a mano; el sistema junta todo en un solo lugar, evita reservas cruzadas y genera reportes.</p>
+      <p class="lead" lang="en" style="margin-top:0">My Systems Engineering degree project. A car rental company handled bookings, contracts and maintenance by hand; the system puts everything in one place, prevents double bookings and produces reports.</p>
+      <ul class="mods" lang="es">
+        <li><b>Usuarios y roles</b> con permisos y registro de accesos</li>
+        <li><b>Clientes</b> y documentos (vigente, observado, vencido)</li>
+        <li><b>Flota</b> y disponibilidad por fechas</li>
+        <li><b>Reservas</b> con código único, cambios y cancelación</li>
+        <li><b>Cotización</b> con tarifas por temporada, promociones e impuestos</li>
+        <li><b>Contratos</b> con checklist, devolución y extensión</li>
+        <li><b>Mantenimiento</b> preventivo y correctivo</li>
+        <li><b>Reportes</b> de ocupación, ingresos y cancelaciones</li>
+      </ul>
+      <ul class="mods" lang="en">
+        <li><b>Users and roles</b> with permissions and an access log</li>
+        <li><b>Clients</b> and documents (valid, flagged, expired)</li>
+        <li><b>Fleet</b> and availability by date</li>
+        <li><b>Bookings</b> with a unique code, changes and cancellation</li>
+        <li><b>Quotes</b> with seasonal rates, promo codes and taxes</li>
+        <li><b>Contracts</b> with a checklist, returns and extensions</li>
+        <li><b>Maintenance</b>, preventive and corrective</li>
+        <li><b>Reports</b> on occupancy, income and cancellations</li>
+      </ul>
+    </div>
+    <div>
+      <h3 lang="es" style="margin-bottom:12px">Reglas que el sistema hace cumplir</h3>
+      <h3 lang="en" style="margin-bottom:12px">Rules the system enforces</h3>
+      <ul class="rules" lang="es">
+        <li><b>Sin reservas cruzadas:</b> un auto no se puede reservar dos veces en las mismas fechas.</li>
+        <li><b>Licencia al día:</b> si la licencia del cliente venció, no se emite el contrato.</li>
+        <li><b>Mantenimiento bloquea:</b> un auto en taller no aparece disponible.</li>
+        <li><b>Seguridad:</b> 5 intentos fallidos de ingreso bloquean la cuenta por un tiempo.</li>
+        <li><b>Diseño:</b> metodología ICONIX con UML, arquitectura MVC en Laravel y MySQL, interfaz responsive con Bootstrap.</li>
+      </ul>
+      <ul class="rules" lang="en">
+        <li><b>No double bookings:</b> a car can't be booked twice for the same dates.</li>
+        <li><b>Valid licence:</b> if the client's licence has expired, no contract is issued.</li>
+        <li><b>Maintenance blocks:</b> a car in the workshop doesn't show as available.</li>
+        <li><b>Security:</b> 5 failed logins lock the account for a while.</li>
+        <li><b>Design:</b> ICONIX methodology with UML, MVC architecture on Laravel and MySQL, responsive Bootstrap interface.</li>
+      </ul>
+    </div>
+  </div>
+
+  <ol class="try" id="probar" lang="es">
+    <li>Mira el <b>calendario</b> de la flota de las próximas dos semanas.</li>
+    <li>En <b>Disponibilidad</b> busca un auto, prueba el código <b>VERANO10</b> y reserva.</li>
+    <li>En <b>Reservas</b> emite el contrato. Con <b>Jorge Rojas</b> verás el bloqueo por licencia vencida.</li>
+    <li>Cambia el <b>rol</b> arriba a la derecha: mantenimiento, administrador o cliente.</li>
+  </ol>
+  <ol class="try" lang="en">
+    <li>Look at the fleet <b>calendar</b> for the next two weeks.</li>
+    <li>In <b>Availability</b>, search for a car, try the code <b>VERANO10</b> and book it.</li>
+    <li>In <b>Bookings</b>, issue the contract. With <b>Jorge Rojas</b> you'll see the expired-licence block.</li>
+    <li>Switch the <b>role</b> at the top right: maintenance, administrator or client.</li>
+  </ol>
+  <div id="rental"></div>
+  <p class="note" lang="es">Prototipo interactivo hecho en JavaScript a partir de los requisitos y casos de uso de mi tesis, con datos de ejemplo. Lo que cambies se guarda solo en tu navegador. El sistema de la tesis está diseñado con Laravel, MySQL y Bootstrap.</p>
+  <p class="note" lang="en">Interactive prototype built in JavaScript from the requirements and use cases in my thesis, with sample data. Your changes are kept only in your browser. The thesis system is designed with Laravel, MySQL and Bootstrap.</p>
+</div></section>
+
+<section class="band b3" id="proyectos"><div class="wrap">
+  <h2 lang="es">Proyectos en GitHub</h2>
+  <h2 lang="en">Projects on GitHub</h2>
+  <p class="lead" lang="es">Proyectos propios con código abierto, pruebas automáticas en GitHub Actions y demo en vivo cuando se puede.</p>
+  <p class="lead" lang="en">My own open-source projects, with automated tests on GitHub Actions and a live demo where possible.</p>
+  <div class="grid2">
+    <article class="card">
+      <span class="tag real" lang="es">Proyecto de grado</span><span class="tag real" lang="en">Degree project</span>
+      <h3 lang="es">Sistema de arriendo de vehículos</h3><h3 lang="en">Vehicle rental system</h3>
+      <ul class="chips"><li>Laravel 12</li><li>PHP 8.3</li><li>MySQL</li><li>PHPUnit</li><li>Docker</li></ul>
+      <p lang="es">12 módulos: flota, disponibilidad, reservas, contratos, pagos, devoluciones, mantenimiento, tarifas, clientes y roles. Datos de demostración y pruebas automáticas.</p>
+      <p lang="en">12 modules: fleet, availability, bookings, contracts, payments, returns, maintenance, rates, clients and roles. Demo data and automated tests.</p>
+      <div class="links"><a class="code" href="https://github.com/Paul-Arteaga/proyecto_grado" target="_blank" rel="noopener"><span lang="es">Ver código</span><span lang="en">View code</span></a><a class="code" href="#probar"><span lang="es">Probar el prototipo</span><span lang="en">Try the prototype</span></a></div>
+    </article>
+    <article class="card">
+      <span class="tag">API + Web</span>
+      <h3 lang="es">Remesas Chile → Bolivia</h3><h3 lang="en">Chile → Bolivia remittances</h3>
+      <ul class="chips"><li>Python</li><li>FastAPI</li><li>SQLite</li><li>Binance P2P</li><li>Docker</li></ul>
+      <p lang="es">Calcula el tipo de cambio con USDT en Binance P2P, cotiza con la comisión a la vista, registra envíos con código de seguimiento y tiene panel de operaciones. 18 pruebas.</p>
+      <p lang="en">Gets the rate from USDT on Binance P2P, quotes with the fee shown up front, registers transfers with a tracking code and has an operations dashboard. 18 tests.</p>
+      <div class="links"><a class="code" href="https://paul-arteaga.github.io/remesas-chile-bolivia/" target="_blank" rel="noopener"><span lang="es">Demo en vivo</span><span lang="en">Live demo</span></a><a class="code" href="https://github.com/Paul-Arteaga/remesas-chile-bolivia" target="_blank" rel="noopener"><span lang="es">Ver código</span><span lang="en">View code</span></a></div>
+    </article>
+    <article class="card">
+      <span class="tag">React</span>
+      <h3 lang="es">Tienda de ofertas con pedido por WhatsApp</h3><h3 lang="en">Deals store with WhatsApp checkout</h3>
+      <ul class="chips"><li>React 18</li><li>Vite</li><li>Vitest</li><li>Testing Library</li></ul>
+      <p lang="es">Catálogo con filtros, ofertas relámpago con cuenta regresiva, carrito con cupones y envío gratis, y pedido que llega por WhatsApp con todo el detalle. 23 pruebas.</p>
+      <p lang="en">Filterable catalog, flash deals with countdown, cart with coupons and free shipping, and an order sent through WhatsApp with full details. 23 tests.</p>
+      <div class="links"><a class="code" href="https://paul-arteaga.github.io/tienda-ofertas/" target="_blank" rel="noopener"><span lang="es">Demo en vivo</span><span lang="en">Live demo</span></a><a class="code" href="https://github.com/Paul-Arteaga/tienda-ofertas" target="_blank" rel="noopener"><span lang="es">Ver código</span><span lang="en">View code</span></a></div>
+    </article>
+    <article class="card">
+      <span class="tag">Python + n8n</span>
+      <h3 lang="es">Automatizaciones</h3><h3 lang="en">Automations</h3>
+      <ul class="chips"><li>Python</li><li>n8n</li><li>Evolution API</li><li>Google Sheets</li><li>OpenAI</li></ul>
+      <p lang="es">Bot de WhatsApp que registra gastos desde fotos con IA, flujo n8n de leads a Google Sheets con aviso por WhatsApp y scraper de precios a Excel.</p>
+      <p lang="en">WhatsApp bot that logs expenses from photos with AI, n8n lead workflow to Google Sheets with WhatsApp alerts, and a price scraper to Excel.</p>
+      <div class="links"><a class="code" href="#demos"><span lang="es">Ver demos</span><span lang="en">See demos</span></a><a class="code" href="https://github.com/Paul-Arteaga/automatizaciones" target="_blank" rel="noopener"><span lang="es">Ver código</span><span lang="en">View code</span></a></div>
+    </article>
+  </div>
+</div></section>
+
+<section class="band" id="experiencia"><div class="wrap">
+  <h2 lang="es">Experiencia real</h2>
+  <h2 lang="en">Real experience</h2>
+  <div class="grid2">
+    <article class="card">
+      <span class="tag real" lang="es">En producción</span><span class="tag real" lang="en">In production</span>
+      <h3 lang="es">Bot de WhatsApp para un negocio de envíos de dinero Chile–Bolivia</h3>
+      <h3 lang="en">WhatsApp chatbot for a Chile–Bolivia money transfer business</h3>
+      <ul class="chips"><li>n8n</li><li>Evolution API</li><li>Claude</li></ul>
+      <p lang="es">Atiende a los clientes por WhatsApp con IA, con memoria por conversación y pausa automática cuando una persona toma el chat.</p>
+      <p lang="en">Answers customers on WhatsApp with AI, keeps per-chat memory and pauses itself when a person takes over the chat.</p>
+    </article>
+    <article class="card">
+      <span class="tag real" lang="es">Uso diario</span><span class="tag real" lang="en">Daily use</span>
+      <h3 lang="es">Planillas automáticas para una empresa agrícola</h3>
+      <h3 lang="en">Automated spreadsheets for an agricultural company</h3>
+      <ul class="chips"><li>Python</li><li>openpyxl</li><li>Excel</li></ul>
+      <p lang="es">Planillas de asistencia, pagos y estimación de producción, generadas con Python sin romper fórmulas ni formatos.</p>
+      <p lang="en">Attendance, payroll and yield-estimate workbooks generated with Python without breaking formulas or formatting.</p>
+    </article>
+  </div>
+</div></section>
+
+<section class="band b3" id="demos"><div class="wrap">
+  <div class="demo-top">
+    <div>
+      <h2 lang="es">Demos de automatización</h2>
+      <h2 lang="en">Automation demos</h2>
+      <p class="lead" lang="es" style="margin-top:0">Tres proyectos de demostración con código, pruebas y datos de ejemplo. Cada uno se probó de punta a punta: el bot con un cliente simulado, el flujo de n8n corriendo en n8n real y el scraper contra un catálogo de prueba.</p>
+      <p class="lead" lang="en" style="margin-top:0">Three demo projects with code, tests and sample data. Each was tested end to end: the bot with a simulated customer, the n8n workflow running in real n8n, and the scraper against a test catalog.</p>
+    </div>
+    <div>
+      <div class="phone" aria-label="Demo animada: un bot de WhatsApp lee una foto de boleta y registra el gasto">
+        <div class="screen">
+          <div class="top"><div class="av">IA</div><div><span lang="es">Bot de gastos</span><span lang="en">Expense bot</span><small lang="es">en línea</small><small lang="en">online</small></div></div>
+          <div class="chat" id="chat"></div>
+        </div>
+      </div>
+      <p class="cap" lang="es">Demo 1 con datos de ejemplo.</p>
+      <p class="cap" lang="en">Demo 1 with sample data.</p>
+    </div>
+  </div>
+  <div class="grid3" id="demoGrid"></div>
+</div></section>
+
+<section class="band" id="servicios"><div class="wrap">
+  <h2 lang="es">Servicios</h2>
+  <h2 lang="en">Services</h2>
+  <div class="grid2" id="svcGrid"></div>
+  <p class="note" lang="es">Precios de referencia en USD. El precio final depende del alcance y lo acordamos antes de empezar.</p>
+  <p class="note" lang="en">Reference prices in USD. Final price depends on scope and is agreed before starting.</p>
+</div></section>
+
+<section class="band b2"><div class="wrap">
+  <h2 lang="es">Cómo trabajo</h2>
+  <h2 lang="en">How I work</h2>
+  <ol class="steps" id="steps"></ol>
+  <ul class="stack" aria-label="Stack">
+    <li>Laravel</li><li>PHP</li><li>MySQL</li><li>Bootstrap</li><li>React</li><li>Node.js</li><li>Python</li><li>FastAPI</li><li>n8n</li><li>Docker</li><li>AWS</li><li>Git</li><li>WhatsApp Cloud API</li><li>Evolution API</li><li>OpenAI</li><li>Claude</li><li>Google Sheets</li><li>Excel</li>
+  </ul>
+</div></section>
+
+<section class="band" id="contacto"><div class="wrap">
+  <h2 lang="es">Contacto</h2>
+  <h2 lang="en">Contact</h2>
+  <p class="lead" lang="es" style="margin-top:0">Cuéntame qué necesitas: un sistema a medida o la tarea que repites todos los días. Te respondo con una propuesta y un precio claro.</p>
+  <p class="lead" lang="en" style="margin-top:0">Tell me what you need: a custom system or the task you repeat every day. I'll reply with a proposal and a clear price.</p>
+  <div class="contact" id="contact"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <span lang="es">© Paul Arteaga. El prototipo y las demos usan datos de ejemplo; no son trabajos para clientes.</span>
+  <span lang="en">© Paul Arteaga. The prototype and demos use sample data; they are not client work.</span>
+</div></footer>
+
+<script src="04-sistema-alquiler-autos/app.js"></script>
+<script>
+{
+/* ===== Edita solo estas líneas si quieres (opcional) ===== */
+const CONFIG = {
+  whatsapp: "56938866896", // tu WhatsApp con código de país, sin + ni espacios; déjalo vacío para no mostrarlo
+  github: "Paul-Arteaga", // tu usuario de GitHub
+  workana: "",  // link a tu perfil de Workana
+  upwork: "",   // link a tu perfil de Upwork
+  linkedin: "", // link a tu perfil de LinkedIn
+  email: ""     // tu correo, si quieres mostrarlo
+};
+/* ========================================================== */
+
+const host = location.hostname;
+const user = CONFIG.github || (host.endsWith(".github.io") ? host.split(".")[0] : "");
+const repo = host.endsWith(".github.io") ? host : (user ? user + ".github.io" : "");
+const codeUrl = f => user ? `https://github.com/${user}/automatizaciones/tree/main/${f}` : "";
+
+const demos = [
+  {f:"01-bot-whatsapp-fotos-ia", es:"Bot de WhatsApp: foto de boleta a planilla", en:"WhatsApp bot: receipt photo to spreadsheet",
+   stack:["Python","FastAPI","Evolution API","OpenAI / Gemini","Google Sheets"],
+   pes:["Lee fecha, proveedor, total y categoría con IA de visión","Si falta un dato, pregunta y espera la respuesta","Solo atiende números autorizados","Funciona sin claves en modo demo, con pruebas"],
+   pen:["Reads date, vendor, total and category with vision AI","Asks for any missing field and waits for the answer","Only answers authorized numbers","Runs without keys in demo mode, with tests"]},
+  {f:"02-n8n-leads-a-sheets", es:"n8n: formulario web a Google Sheets y WhatsApp", en:"n8n: web form to Google Sheets and WhatsApp",
+   stack:["n8n","Webhook","Google Sheets","Evolution API","JavaScript"],
+   pes:["Valida los datos y normaliza el teléfono","Guarda el lead y avisa al dueño por WhatsApp","Marca prioridad alta y manda un resumen diario a las 19:00","Prueba automática que lo corre en n8n real"],
+   pen:["Validates data and normalizes phone numbers","Saves the lead and alerts the owner on WhatsApp","Flags high priority and sends a daily summary at 7 pm","Automated test that runs it in real n8n"]},
+  {f:"03-scraper-precios-excel", es:"Scraper de precios a Excel con resumen", en:"Price scraper to Excel with summary",
+   stack:["Python","requests","BeautifulSoup","openpyxl"],
+   pes:["Recorre varias páginas de un catálogo con pausa entre pedidos","Excel con formato, filtros y fórmulas","Hoja de resumen con gráfico","Opción de enviar a Google Sheets"],
+   pen:["Crawls several catalog pages with polite delays","Formatted Excel with filters and formulas","Summary sheet with a chart","Optional push to Google Sheets"]}
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+document.getElementById("demoGrid").innerHTML = demos.map(d => {
+  const u = codeUrl(d.f);
+  const link = u
+    ? `<a class="code" href="${esc(u)}" target="_blank" rel="noopener"><span lang="es">Ver código y README</span><span lang="en">View code and README</span></a>`
+    : `<span class="code" aria-disabled="true"><span lang="es">El enlace al código aparece al publicar en GitHub Pages.</span><span lang="en">The code link appears once published on GitHub Pages.</span></span>`;
+  return `<article class="card"><span class="tag">Demo</span>
+    <h3 lang="es">${esc(d.es)}</h3><h3 lang="en">${esc(d.en)}</h3>
+    <ul class="chips">${d.stack.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <ul class="pts" lang="es">${d.pes.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>
+    <ul class="pts" lang="en">${d.pen.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>${link}</article>`;
+}).join("");
+
+const svcs = [
+  {es:"Sistema web a medida", en:"Custom web system",
+   des:"Reservas, inventario, clientes o ventas en un panel con usuarios, roles y reportes, como mi sistema de alquiler de vehículos.",
+   den:"Bookings, inventory, clients or sales in one dashboard with users, roles and reports, like my vehicle rental system.",
+   tes:[["Inicial","Un módulo con base de datos y acceso con usuario","desde 400 USD"],["Completo","Varios módulos, roles, reportes y PDF","desde 900 USD"],["Mantención","Ajustes, respaldos y soporte","60 USD/mes"]],
+   ten:[["Starter","One module with a database and user login","from 500 USD"],["Full","Several modules, roles, reports and PDFs","from 1,100 USD"],["Maintenance","Tweaks, backups and support","80 USD/mo"]]},
+  {es:"Bot de WhatsApp con IA para atención y pedidos", en:"AI WhatsApp chatbot for support and orders",
+   des:"Responde preguntas frecuentes, toma pedidos o reservas, guarda en Google Sheets y deriva a una persona.",
+   den:"Answers FAQs, takes orders or bookings, saves to Google Sheets and hands off to a person.",
+   tes:[["Básico","Preguntas frecuentes, derivación y registro","120 USD"],["Estándar","Más catálogo, pedidos y aviso al dueño","250 USD"],["Completo","Más agenda, link de pago y panel","450 USD"]],
+   ten:[["Basic","FAQs, human handoff and logging","150 USD"],["Standard","Plus catalog, orders and owner alerts","300 USD"],["Premium","Plus scheduling, payment link and dashboard","550 USD"]]},
+  {es:"Automatización de procesos con n8n", en:"n8n workflow automation",
+   des:"Conecto las herramientas que ya usas (Sheets, Gmail, CRM, formularios, APIs) para que los datos se muevan solos.",
+   den:"I connect the tools you already use (Sheets, Gmail, CRM, forms, APIs) so data moves on its own.",
+   tes:[["Un flujo","Por ejemplo, formulario a planilla con aviso","60 USD"],["Tres flujos","Paquete de 3 automatizaciones","150 USD"],["Mantención","Monitoreo, ajustes y soporte","40 USD/mes"]],
+   ten:[["Single workflow","E.g. form to sheet with an alert","80 USD"],["Three workflows","Bundle of 3 automations","200 USD"],["Maintenance","Monitoring, tweaks and support","60 USD/mo"]]},
+  {es:"Extracción de datos con Python e IA", en:"Data extraction with Python and AI",
+   des:"Saco datos de sitios web, fotos de boletas o PDFs y los dejo ordenados en Excel o Google Sheets.",
+   den:"I pull data from websites, receipt photos or PDFs into clean Excel or Google Sheets.",
+   tes:[["Puntual","Un sitio o tipo de documento, en Excel","50 USD"],["Programada","Se ejecuta sola cada día o semana","150 USD"],["Con IA","Fotos o PDFs leídos con visión artificial","220 USD"]],
+   ten:[["One-off","One site or document type, in Excel","70 USD"],["Scheduled","Runs daily or weekly on its own","200 USD"],["With AI","Photos or PDFs read with vision AI","280 USD"]]}
+];
+const tiers = t => t.map(([n,d,p])=>`<li><span>${esc(n)}<small>${esc(d)}</small></span><span>${esc(p)}</span></li>`).join("");
+document.getElementById("svcGrid").innerHTML = svcs.map(s => `<article class="card">
+  <h3 lang="es">${esc(s.es)}</h3><h3 lang="en">${esc(s.en)}</h3>
+  <p lang="es" style="margin-top:8px">${esc(s.des)}</p><p lang="en" style="margin-top:8px">${esc(s.den)}</p>
+  <ul class="tiers" lang="es">${tiers(s.tes)}</ul><ul class="tiers" lang="en">${tiers(s.ten)}</ul></article>`).join("");
+
+const steps = [
+  ["Entiendo tu proceso","Te explico la solución y el precio antes de empezar.","I learn your process","I explain the solution and price before starting."],
+  ["Avances visibles","Te muestro avances cada 2 o 3 días.","Visible progress","I share progress every 2–3 days."],
+  ["Entrega con guía","Pruebas en vivo y una guía corta de uso.","Delivery with a guide","Live testing and a short how-to guide."],
+  ["Soporte","15 días de soporte sin costo después de entregar.","Support","15 days of free support after delivery."]
+];
+document.getElementById("steps").innerHTML = steps.map(s =>
+  `<li><span lang="es"><b>${esc(s[0])}</b>${esc(s[1])}</span><span lang="en"><b>${esc(s[2])}</b>${esc(s[3])}</span></li>`).join("");
+
+const links = [];
+const waText = l => encodeURIComponent(l === "es" ? "Hola Paul, vi tu portafolio y quiero consultarte por un proyecto." : "Hi Paul, I saw your portfolio and would like to ask about a project.");
+const waBtn = (l, cls) => CONFIG.whatsapp ? `<a class="btn ${cls} wa" lang="${l}" href="https://wa.me/${esc(CONFIG.whatsapp)}?text=${waText(l)}" target="_blank" rel="noopener">${l === "es" ? "Escríbeme por WhatsApp" : "Message me on WhatsApp"}</a>` : "";
+if (CONFIG.workana) links.push(["Workana", CONFIG.workana]);
+if (CONFIG.upwork) links.push(["Upwork", CONFIG.upwork]);
+if (CONFIG.linkedin) links.push(["LinkedIn", CONFIG.linkedin]);
+if (user) links.push(["GitHub", `https://github.com/${user}`]);
+let html = waBtn("es", "p") + waBtn("en", "p") + links.map(([n,u]) => `<a class="btn s" href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join("");
+document.getElementById("heroCta").insertAdjacentHTML("afterbegin", waBtn("es", "p") + waBtn("en", "p"));
+if (CONFIG.email) html += `<a class="btn s" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
+if (!html.trim()) html = `<p class="note" lang="es">Escríbeme por mi perfil de Workana o Upwork.</p><p class="note" lang="en">Message me through my Workana or Upwork profile.</p>`;
+document.getElementById("contact").innerHTML = html;
+
+/* prototipo del sistema de alquiler */
+let rental = null;
+
+/* idioma */
+const btn = document.getElementById("lang");
+const setLang = l => {
+  document.documentElement.dataset.lang = l;
+  document.documentElement.lang = l;
+  btn.textContent = l === "es" ? "EN" : "ES";
+  try { localStorage.setItem("lang", l); } catch (e) {}
+  if (rental) rental.render();
+};
+let start = "es";
+try { start = localStorage.getItem("lang") || ((navigator.language || "es").startsWith("es") ? "es" : "en"); } catch (e) {}
+if (location.hash === "#en") start = "en";
+setLang(start);
+if (window.RentalApp) rental = RentalApp.mount(document.getElementById("rental"), () => document.documentElement.dataset.lang);
+else document.getElementById("rental").innerHTML = '<p class="note">No se pudo cargar el prototipo. / The prototype could not load.</p>';
+btn.addEventListener("click", () => setLang(document.documentElement.dataset.lang === "es" ? "en" : "es"));
+
+/* chat animado */
+const receipt = `<svg viewBox="0 0 150 120" aria-hidden="true"><rect width="150" height="120" fill="#e9eef3"/><rect x="28" y="8" width="94" height="104" fill="#fff"/><rect x="40" y="18" width="70" height="7" fill="#2b3a4a"/><rect x="40" y="32" width="50" height="4" fill="#9aa8b6"/><rect x="40" y="44" width="70" height="3" fill="#c3ccd5"/><rect x="40" y="52" width="60" height="3" fill="#c3ccd5"/><rect x="40" y="60" width="66" height="3" fill="#c3ccd5"/><rect x="40" y="78" width="70" height="10" fill="#d9dee4"/><rect x="40" y="96" width="40" height="4" fill="#9aa8b6"/></svg>`;
+const msgs = [
+  ["me", receipt, receipt],
+  ["bot", "No pude leer el <b>total</b> de la boleta. ¿Cuánto fue?", "I couldn't read the <b>total</b> on the receipt. How much was it?"],
+  ["me", "45.990", "45,990"],
+  ["bot", "✅ Gasto registrado<br>Servicentro Demo · $45.990 CLP<br>Categoría: combustible", "✅ Expense saved<br>Servicentro Demo · $45,990 CLP<br>Category: fuel"]
+];
+const chat = document.getElementById("chat");
+const reduce = !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+let timer = null;
+const play = () => {
+  chat.innerHTML = msgs.map(m => `<div class="msg ${m[0]}"><span lang="es">${m[1]}</span><span lang="en">${m[2]}</span></div>`).join("");
+  const els = [...chat.children];
+  if (reduce) { els.forEach(e => e.classList.add("on")); return; }
+  els.forEach((e, i) => setTimeout(() => e.classList.add("on"), 600 + i * 1500));
+  timer = setTimeout(play, 600 + els.length * 1500 + 4000);
+};
+play();
+}
+</script>
+</body>
+</html>

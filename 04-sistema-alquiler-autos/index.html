@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sistema de alquiler de vehículos · prototipo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+  body{margin:0;background:#0a2540;font-family:"Hanken Grotesk",system-ui,sans-serif;color:#eaf2fb;padding:24px 16px}
+  .wrap{max-width:1180px;margin:0 auto}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  h1{font-size:22px;margin:0}
+  button.lang{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #8fd3ff;background:transparent;color:#8fd3ff;font:inherit;font-weight:600;cursor:pointer}
+  p.note{color:#9fb4cf;font-size:14px;margin:14px 0 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="t">Sistema de alquiler de vehículos</h1>
+    <button class="lang" id="lang" type="button">English</button>
+  </header>
+  <div id="app"></div>
+  <p class="note" id="n">Prototipo con datos de ejemplo, basado en los requisitos de mi tesis. Los cambios se guardan solo en tu navegador.</p>
+</div>
+<script src="app.js"></script>
+<script>
+  let lang = "es";
+  const txt = {
+    es: ["Sistema de alquiler de vehículos", "English", "Prototipo con datos de ejemplo, basado en los requisitos de mi tesis. Los cambios se guardan solo en tu navegador."],
+    en: ["Vehicle rental system", "Español", "Prototype with sample data, built from the requirements in my thesis. Changes are kept only in your browser."]
+  };
+  const app = RentalApp.mount(document.getElementById("app"), () => lang);
+  document.getElementById("lang").onclick = () => {
+    lang = lang === "es" ? "en" : "es";
+    document.documentElement.lang = lang;
+    const [a, b, c] = txt[lang];
+    document.getElementById("t").textContent = a;
+    document.getElementById("lang").textContent = b;
+    document.getElementById("n").textContent = c;
+    app && app.render && app.render();
+  };
+</script>
+</body>
+</html>
